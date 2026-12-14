@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: var(--font-sans);
+    background-color: #080a12;
+    color: #f8fafc;
+  }
+}
+
+@keyframes floatUpFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(0.9);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -22px) scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -95px) scale(0.95);
+  }
+}
+
+.animate-float-tap {
+  animation: floatUpFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes coinDeltaPop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.96);
+  }
+}
+
+.animate-coin-delta {
+  animation: coinDeltaPop 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes eggWobble {
+  0%, 100% {
+    transform: rotate(0deg) scale(1, 1);
+  }
+  15% {
+    transform: rotate(-10deg) scale(1.03, 0.96);
+  }
+  30% {
+    transform: rotate(11deg) scale(0.97, 1.04);
+  }
+  45% {
+    transform: rotate(-14deg) scale(1.04, 0.95);
+  }
+  60% {
+    transform: rotate(15deg) scale(0.96, 1.05);
+  }
+  75% {
+    transform: rotate(-12deg) scale(1.06, 0.94);
+  }
+  90% {
+    transform: rotate(8deg) scale(0.98, 1.03);
+  }
+}
+
+@keyframes eggCrackBurst {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  35% {
+    transform: scale(1.16, 0.9) rotate(-4deg);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1.28) rotate(3deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes petRevealPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) translateY(24px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.12) translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes slowSpinRays {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-egg-wobble {
+  animation: eggWobble 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+}
+
+.animate-egg-crack {
+  animation: eggCrackBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pet-reveal {
+  animation: petRevealPop 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slow-rays {
+  animation: slowSpinRays 14s linear infinite;
+}
+
+/* Custom sleek dark scrollbar for modals */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 9999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}

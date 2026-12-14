@@ -1,0 +1,8 @@
+{
+  "name": "TAP TO GOD",
+  "description": "3D Clicker Simulator game with 7 worlds, collectible pets, rebirth progression, hidden chests, trading, and leaderboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
